@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ホリエモンAIフランチャイズ | 堀江貴文が、あなたのAI事業を毎日拡散する</title>
+<meta name="description" content="受講企業400社・受講者4,000人・年間売上6億円を生んだ「ホリエモンAI学校」。そのブランドと仕組みを、あなたの事業として。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0C0B09;
+    --ink-2:#14120E;
+    --ink-3:#1D1A14;
+    --paper:#F2EDE2;
+    --paper-dim:#B7B1A3;
+    --paper-faint:#827C6F;
+    --gold:#C9A24B;
+    --gold-soft:#E2C57E;
+    --gold-deep:#9A7A33;
+    --line:rgba(242,237,226,.11);
+    --line-strong:rgba(242,237,226,.24);
+    --gold-line:rgba(201,162,75,.34);
+    --gold-grad:linear-gradient(102deg,#EAD08C 0%,#C9A24B 42%,#A9843A 70%,#E4C97F 100%);
+    --maxw:1200px;
+    --r:16px;
+    --display:"Shippori Mincho B1",serif;
+    --serif:"Cormorant Garamond",serif;
+    --body:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.78;
+    letter-spacing:.012em;
+    overflow-x:hidden;
+    font-feature-settings:"palt" 1;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  section{position:relative}
+
+  /* gold foil text */
+  .gold{
+    background:var(--gold-grad);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+
+  /* ---------- atmospheric background ---------- */
+  .grain{
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(130px)}
+  .glow-1{width:600px;height:600px;background:radial-gradient(circle,rgba(201,162,75,.20),transparent 70%);top:-200px;right:-140px}
+  .glow-2{width:480px;height:480px;background:radial-gradient(circle,rgba(201,162,75,.09),transparent 70%);bottom:6%;left:-200px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(16px);
+    background:linear-gradient(180deg,rgba(12,11,9,.86),rgba(12,11,9,.42));
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.03em;font-size:14.5px;font-family:var(--display)}
+  .brand .mark{
+    width:32px;height:32px;border-radius:8px;background:var(--gold-grad);
+    display:grid;place-items:center;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:19px;line-height:1;
+    box-shadow:0 0 0 1px var(--gold-line),0 8px 22px rgba(201,162,75,.28)
+  }
+  .brand small{display:block;font-family:var(--body);font-weight:500;font-size:10px;color:var(--paper-faint);letter-spacing:.08em;margin-top:2px}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-link{font-size:13px;color:var(--paper-dim);font-weight:500}
+  .nav-link:hover{color:var(--paper)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+    padding:12px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--gold-grad);color:#211a09;box-shadow:0 10px 26px rgba(201,162,75,.26);font-weight:800}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(201,162,75,.42)}
+  .btn-ghost{border-color:var(--gold-line);color:var(--gold-soft)}
+  .btn-ghost:hover{background:rgba(201,162,75,.08);transform:translateY(-2px)}
+  .btn-lg{padding:18px 38px;font-size:16px}
+  @media(max-width:780px){.nav-link,.nav-cta .btn-ghost{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:178px 0 100px;min-height:92vh;display:flex;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;
+    color:var(--gold-soft);border:1px solid var(--gold-line);padding:8px 17px;border-radius:999px;
+    background:rgba(201,162,75,.05);
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  h1.hero-title{
+    font-family:var(--display);font-weight:800;line-height:1.32;letter-spacing:.01em;
+    font-size:clamp(33px,6vw,72px);margin:30px 0 28px;
+  }
+  .hero-sub{font-size:clamp(15px,1.9vw,18px);color:var(--paper-dim);max-width:670px;line-height:2.05;font-weight:500}
+  .hero-sub b{color:var(--paper);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:42px}
+  .hero-note{margin-top:24px;font-size:13px;color:var(--paper-faint);display:flex;align-items:center;gap:10px;font-weight:500}
+  .hero-note b{color:var(--gold-soft);font-weight:700}
+  .hero-note::before{content:"";width:24px;height:1px;background:var(--gold-line)}
+
+  .fu{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+  .fu.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.28s}.d4{transition-delay:.38s}
+
+  /* ticker */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2);overflow:hidden;padding:17px 0}
+  .ticker-track{display:flex;white-space:nowrap;animation:scroll 30s linear infinite;width:max-content}
+  .ticker span{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:.04em;color:var(--paper-faint);display:flex;align-items:center}
+  .ticker .sep{color:var(--gold);font-size:7px;font-style:normal;margin:0 40px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- section heading ---------- */
+  .sec{padding:106px 0}
+  .sec-tag{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold);letter-spacing:.06em;margin-bottom:14px}
+  .sec-title{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.9vw,44px);line-height:1.5;margin-bottom:18px;letter-spacing:.01em}
+  .sec-lead{color:var(--paper-dim);font-size:16px;max-width:640px;line-height:2.05;font-weight:500}
+
+  /* ---------- value cards ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+  @media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--ink-2),var(--ink-3));
+    border:1px solid var(--line);border-radius:var(--r);padding:36px 30px;position:relative;overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--gold-line)}
+  .card .num{font-family:var(--serif);font-size:17px;font-style:italic;color:var(--gold);margin-bottom:22px}
+  .card .ico{
+    width:54px;height:54px;border-radius:13px;background:rgba(201,162,75,.10);border:1px solid var(--gold-line);
+    display:grid;place-items:center;margin-bottom:22px;color:var(--gold-soft)
+  }
+  .card h3{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:12px;line-height:1.6}
+  .card p{color:var(--paper-dim);font-size:14.5px;line-height:1.98;font-weight:500}
+  .card::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at 80% 0,rgba(201,162,75,.07),transparent 60%);opacity:0;transition:opacity .3s}
+  .card:hover::after{opacity:1}
+
+  /* ---------- stats band ---------- */
+  .stats{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats .wrap{padding-top:90px;padding-bottom:90px}
+  .stats-head{text-align:center;margin-bottom:58px}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.stats-grid{grid-template-columns:1fr;gap:40px}}
+  .stat{text-align:center;position:relative;padding:0 16px}
+  .stat:not(:last-child)::after{content:"";position:absolute;right:0;top:14%;bottom:14%;width:1px;background:var(--line)}
+  @media(max-width:760px){.stat:not(:last-child)::after{display:none}}
+  .stat .big{font-family:var(--display);font-weight:800;font-size:clamp(48px,7vw,84px);line-height:1}
+  .stat .big .u{font-size:.42em;margin-left:5px;font-weight:700}
+  .stat .lbl{margin-top:18px;font-size:14px;color:var(--paper-dim);font-weight:700;letter-spacing:.08em}
+  .stats-note{margin-top:46px;text-align:center;font-size:12px;color:var(--paper-faint);font-weight:500;line-height:1.8;letter-spacing:.02em}
+
+  /* ---------- offer / mechanism ---------- */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+  @media(max-width:900px){.split{grid-template-columns:1fr;gap:42px}}
+  .feature-list{list-style:none;margin-top:14px}
+  .feature-list li{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .feature-list li:first-child{padding-top:0}
+  .feature-list .chk{flex:none;width:27px;height:27px;border-radius:50%;background:var(--gold-grad);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:3px}
+  .feature-list h4{font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:5px}
+  .feature-list p{color:var(--paper-dim);font-size:14px;font-weight:500;line-height:1.92}
+  .panel{
+    background:linear-gradient(155deg,rgba(201,162,75,.10),rgba(29,26,20,.6));
+    border:1px solid var(--gold-line);border-radius:var(--r);padding:38px 34px;position:sticky;top:104px;
+  }
+  .panel .pl-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold);margin-bottom:18px}
+  .panel h3{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.6;margin-bottom:20px}
+  .panel ul{list-style:none}
+  .panel ul li{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:14.5px;color:var(--paper);font-weight:500;border-bottom:1px dashed var(--line)}
+  .panel ul li:last-child{border:none}
+  .panel ul li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:border-color .3s}
+  .step:hover{border-color:var(--gold-line)}
+  .step .sn{font-family:var(--serif);font-size:46px;line-height:1;color:var(--ink-3)}
+  .step .sn b{font-style:italic}
+  .step h4{font-family:var(--display);font-size:17px;font-weight:700;margin:14px 0 8px}
+  .step p{color:var(--paper-dim);font-size:13.5px;font-weight:500;line-height:1.88}
+
+  /* ---------- pricing (emphasised) ---------- */
+  .price{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price .wrap{padding-top:96px;padding-bottom:96px}
+  .price-head{text-align:center;margin-bottom:54px}
+  .price-hero{
+    border:1px solid var(--gold-line);border-radius:22px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(201,162,75,.13),rgba(20,18,14,.7));
+    box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .ph-top{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap;padding:54px 40px 30px;text-align:center}
+  .ph-block .ph-label{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold-soft);margin-bottom:12px}
+  .ph-amount{font-family:var(--display);font-weight:800;font-size:clamp(46px,9vw,104px);line-height:.95;letter-spacing:.01em}
+  .ph-amount .yen{font-size:.42em;vertical-align:.18em;margin-right:.06em;font-weight:700}
+  .ph-amount .man{font-size:.34em;font-weight:700;letter-spacing:.04em;margin-left:.1em}
+  .ph-plus{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,56px);color:var(--paper-faint);line-height:1;padding-bottom:.2em}
+  .ph-co .ph-coname{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,46px);line-height:1.1;color:var(--paper)}
+  .ph-co .ph-cosub{font-size:13px;color:var(--gold-soft);font-weight:700;letter-spacing:.06em;margin-top:10px}
+  .ph-band{border-top:1px solid var(--gold-line);background:rgba(201,162,75,.06);padding:20px 40px;text-align:center;font-size:14.5px;color:var(--paper);font-weight:600;line-height:1.8}
+  .ph-band b{color:var(--gold-soft)}
+  @media(max-width:640px){.ph-plus{transform:rotate(90deg);padding:0}}
+
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+  @media(max-width:760px){.incl{grid-template-columns:1fr}}
+  .incl-card{border:1px solid var(--line);border-radius:var(--r);padding:30px 30px;background:var(--ink)}
+  .incl-card .ic-k{font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .incl-card .ic-k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-grad)}
+  .incl-card ul{list-style:none}
+  .incl-card li{position:relative;padding:8px 0 8px 22px;font-size:14px;color:var(--paper-dim);font-weight:500;line-height:1.7}
+  .incl-card li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:900}
+
+  /* ---------- company ---------- */
+  .company{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:44px}
+  .company-grid{display:grid;grid-template-columns:200px 1fr;gap:0 36px}
+  @media(max-width:680px){.company-grid{grid-template-columns:1fr;gap:4px}}
+  .company-grid dt{color:var(--paper-faint);font-size:13px;font-weight:700;padding:15px 0;border-bottom:1px solid var(--line);letter-spacing:.05em}
+  .company-grid dd{font-size:15px;font-weight:500;padding:15px 0;border-bottom:1px solid var(--line)}
+  @media(max-width:680px){.company-grid dd{border:none;padding-top:2px;padding-bottom:16px}}
+  .company-grid dd b{color:var(--gold-soft)}
+
+  /* ---------- final CTA / form ---------- */
+  .cta-final{background:linear-gradient(180deg,var(--ink),#070705);border-top:1px solid var(--line)}
+  .cta-final .wrap{padding:106px 28px}
+  .cta-head{text-align:center;max-width:700px;margin:0 auto 56px}
+  .cta-head h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.6vw,50px);line-height:1.5;margin-bottom:18px}
+  .cta-head p{color:var(--paper-dim);font-size:16px;font-weight:500;line-height:2}
+
+  .cta-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:stretch}
+  @media(max-width:900px){.cta-cols{grid-template-columns:1fr}}
+
+  .form-card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:40px}
+  .form-card .fc-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold);margin-bottom:8px}
+  .form-card h3{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:6px}
+  .form-card .fc-sub{color:var(--paper-faint);font-size:13.5px;margin-bottom:26px;font-weight:500}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--paper-dim)}
+  .field label .req{color:var(--gold);margin-left:4px}
+  .field input,.field textarea{
+    width:100%;background:var(--ink);border:1px solid var(--line-strong);border-radius:11px;
+    color:var(--paper);font-family:var(--body);font-size:15px;padding:14px 16px;transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.16)}
+  .field textarea{resize:vertical;min-height:96px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:520px){.form-row{grid-template-columns:1fr}}
+  .submit{width:100%;justify-content:center;margin-top:8px}
+  .form-note{margin-top:16px;font-size:11.5px;color:var(--paper-faint);text-align:center;line-height:1.7}
+  .form-ok{display:none;text-align:center;padding:50px 20px}
+  .form-ok .big{font-size:50px;margin-bottom:14px}
+  .form-ok h3{font-family:var(--display);font-size:22px;margin-bottom:10px}
+  .form-ok p{color:var(--paper-dim);font-size:14px;font-weight:500}
+
+  .spir-card{
+    background:linear-gradient(160deg,rgba(201,162,75,.14),var(--ink-3));
+    border:1px solid var(--gold-line);
+    border-radius:var(--r);padding:40px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden
+  }
+  .spir-card::before{content:"";position:absolute;top:-70px;right:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.20),transparent 70%)}
+  .spir-card .sc-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold);margin-bottom:14px;position:relative}
+  .spir-card h3{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.6;margin-bottom:14px;position:relative}
+  .spir-card p{font-size:14px;font-weight:500;line-height:1.95;margin-bottom:28px;position:relative;color:var(--paper-dim)}
+  .spir-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold-grad);color:#211a09;
+    font-weight:800;font-size:16px;padding:18px 28px;border-radius:999px;position:relative;
+    transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 10px 26px rgba(201,162,75,.26)
+  }
+  .spir-btn:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(201,162,75,.44)}
+  .spir-feat{margin-top:24px;position:relative;list-style:none}
+  .spir-feat li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;padding:7px 0;color:var(--paper)}
+  .spir-feat li::before{content:"✓";color:var(--gold);font-weight:900}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:46px 0;background:var(--ink)}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-meta{font-size:12px;color:var(--paper-faint);line-height:1.9}
+  .foot-meta a{color:var(--gold-soft)}
+  .foot-meta a:hover{color:var(--paper)}
+
+  ::selection{background:var(--gold);color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">
+      <span class="mark">H</span>
+      <span>ホリエモンAIフランチャイズ<small>運営：ホリエモンAI学校株式会社</small></span>
+    </a>
+    <nav class="nav-cta">
+      <a href="#value" class="nav-link">特長</a>
+      <a href="#stats" class="nav-link">実績</a>
+      <a href="#price" class="nav-link">費用</a>
+      <a href="#contact" class="btn btn-ghost">資料請求</a>
+      <a href="#contact" class="btn btn-primary">面談予約</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow fu"><span class="dot"></span>AI事業フランチャイズ 加盟店募集</span>
+    <h1 class="hero-title fu d1">
+      堀江貴文が、<br>
+      あなたのAI事業を<br>
+      <span class="gold">毎日、拡散する。</span>
+    </h1>
+    <p class="hero-sub fu d2">
+      受講企業<b>400社</b>・受講者<b>4,000人</b>・年間売上<b>6億円</b>を生んだ「ホリエモンAI学校」。<br>
+      その<b>ブランド・仕組み・発信力</b>を、あなたの事業として展開できる──それがホリエモンAIフランチャイズです。
+    </p>
+    <div class="hero-cta fu d3">
+      <a href="#contact" class="btn btn-primary btn-lg">無料で資料請求する</a>
+      <a href="#contact" class="btn btn-ghost btn-lg">面談を予約する →</a>
+    </div>
+    <div class="hero-note fu d4">加盟料 <b>200万円</b> ＋ 共同開発費 ／ 全国で加盟店を募集中</div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>受講企業 400社<i class="sep">●</i>受講者 4,000人<i class="sep">●</i>年間売上 6億円<i class="sep">●</i>堀江貴文が毎日拡散<i class="sep">●</i></span>
+    <span>受講企業 400社<i class="sep">●</i>受講者 4,000人<i class="sep">●</i>年間売上 6億円<i class="sep">●</i>堀江貴文が毎日拡散<i class="sep">●</i></span>
+  </div>
+</div>
+
+<!-- ============ VALUE ============ -->
+<section class="sec" id="value">
+  <div class="wrap">
+    <div class="fu">
+      <div class="sec-tag">Why us</div>
+      <h2 class="sec-title">あなたの事業に、<br><span class="gold">「ホリエモン」という資産</span>を。</h2>
+      <p class="sec-lead">広告費をかけても築けない「発信力・ブランド・実績」。その三つを最短で手にできるのが、このフランチャイズの価値です。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card fu d1">
+        <div class="num">01</div>
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l16-16M4 4l16 16"/></svg>
+        </div>
+        <h3>Xで毎日リポスト</h3>
+        <p>堀江貴文のアカウントが、あなたの事業の発信を毎日リポスト。広告では届かない規模のリーチを、継続的に届けます。</p>
+      </div>
+      <div class="card fu d2">
+        <div class="num">02</div>
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M9 21V9"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </div>
+        <h3>ブランド使用権</h3>
+        <p>「ホリエモンAI」の名称やブランド素材を、バナー・ホームページ・営業資料に活用可能。立ち上げ初日から、信頼と認知を獲得できます。</p>
+      </div>
+      <div class="card fu d3">
+        <div class="num">03</div>
+        <div class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+        </div>
+        <h3>AI開発も、全部丸投げ</h3>
+        <p>専門知識やエンジニアは不要。AIツール・システムの開発は本部にまるごとお任せできます。あなたは営業と顧客対応に集中するだけで、AI事業を運営できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="stats-head fu">
+      <div class="sec-tag">Track record</div>
+      <h2 class="sec-title" style="margin-bottom:14px">本部「ホリエモンAI学校」が<br>築いてきた実績。</h2>
+      <p class="sec-lead" style="margin:0 auto;text-align:center">これは運営本部であるホリエモンAI学校の実績の一例です。AI事業のポテンシャルを示す参考としてご覧ください。</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat fu d1"><div class="big gold" data-count="400">0<span class="u">社</span></div><div class="lbl">受講企業数</div></div>
+      <div class="stat fu d2"><div class="big gold" data-count="4000">0<span class="u">人</span></div><div class="lbl">受講人数</div></div>
+      <div class="stat fu d3"><div class="big gold" data-count="6">0<span class="u">億円</span></div><div class="lbl">年間売上高（2025年度）</div></div>
+    </div>
+    <p class="stats-note fu">※ 上記はホリエモンAI学校（本部）の運営実績の一例であり、加盟店ごとの売上・成果を保証するものではありません。</p>
+  </div>
+</section>
+
+<!-- ============ OFFER / MECHANISM ============ -->
+<section class="sec" id="offer">
+  <div class="wrap">
+    <div class="split">
+      <div class="fu">
+        <div class="sec-tag">What you get</div>
+        <h2 class="sec-title">ゼロから作らない。<br>完成された“勝ち筋”を、そのまま。</h2>
+        <ul class="feature-list">
+          <li>
+            <span class="chk">✓</span>
+            <div><h4>実証済みのカリキュラム・教材</h4><p>400社が受講した教育コンテンツとノウハウを、自社事業としてそのまま提供できます。</p></div>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <div><h4>ブランド使用権</h4><p>「ホリエモンAI」を冠して、各業界・各地域に特化したサービスを展開できます。</p></div>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <div><h4>毎日の拡散サポート</h4><p>堀江貴文のXアカウントが、加盟店の発信を継続的に後押しします。</p></div>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <div><h4>運営サポート＆共同開発</h4><p>立ち上げから運営まで本部が伴走。AI活用機能の共同開発にも対応します。</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="panel fu d2">
+        <div class="pl-tag">For whom</div>
+        <h3>自社の強みに、<br>ブランドと発信力を掛け合わせたい方へ。</h3>
+        <ul>
+          <li>既存事業にAI領域を加えたい経営者</li>
+          <li>業界特化のAIサービスを立ち上げたい</li>
+          <li>地域・業種でブランドを確立したい</li>
+          <li>集客・認知の壁を一気に突破したい</li>
+          <li>新規事業を最短で軌道に乗せたい</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="sec" id="flow" style="padding-top:0">
+  <div class="wrap">
+    <div class="fu">
+      <div class="sec-tag">Flow</div>
+      <h2 class="sec-title">最短ルートは、まず話を聞くこと。</h2>
+    </div>
+    <div class="steps">
+      <div class="step fu d1"><div class="sn"><b>01</b></div><h4>資料請求</h4><p>本ページのフォームから、サービス資料を無料で請求いただけます。</p></div>
+      <div class="step fu d2"><div class="sn"><b>02</b></div><h4>オンライン面談</h4><p>事業内容や加盟条件を詳しくご説明。疑問にその場でお答えします。</p></div>
+      <div class="step fu d3"><div class="sn"><b>03</b></div><h4>ご契約・加盟</h4><p>条件にご納得いただいた上で、加盟契約を締結します。</p></div>
+      <div class="step fu d4"><div class="sn"><b>04</b></div><h4>事業スタート</h4><p>立ち上げ支援と拡散サポートを受けながら、事業を開始します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING (emphasised) ============ -->
+<section class="price" id="price">
+  <div class="wrap">
+    <div class="price-head fu">
+      <div class="sec-tag">Investment</div>
+      <h2 class="sec-title" style="margin-bottom:0">必要費用は、シンプルに2つだけ。</h2>
+    </div>
+
+    <div class="price-hero fu d1">
+      <div class="ph-top">
+        <div class="ph-block">
+          <div class="ph-label">FC加盟料</div>
+          <div class="ph-amount gold"><span class="yen">¥</span>2,000,000<span class="man">（200万円）</span></div>
+        </div>
+        <div class="ph-plus">＋</div>
+        <div class="ph-block ph-co">
+          <div class="ph-label">共同開発費</div>
+          <div class="ph-coname">個別お見積り</div>
+          <div class="ph-cosub">事業内容に応じて算出</div>
+        </div>
+      </div>
+      <div class="ph-band">
+        <b>加盟料200万円</b> ＋ <b>共同開発費</b> で、ブランド・仕組み・毎日の拡散までを丸ごと。<br>
+        広告費に換算すれば、十分に回収を狙える投資です。
+      </div>
+    </div>
+
+    <div class="incl">
+      <div class="incl-card fu d2">
+        <div class="ic-k">加盟料 200万円に含まれるもの</div>
+        <ul>
+          <li>「ホリエモンAI」ブランド使用権</li>
+          <li>実証済みのカリキュラム・教材一式</li>
+          <li>運営・集客のノウハウ提供</li>
+          <li>堀江貴文のXによる毎日の拡散サポート</li>
+        </ul>
+      </div>
+      <div class="incl-card fu d3">
+        <div class="ic-k">共同開発費（個別見積）の対象</div>
+        <ul>
+          <li>業界・地域に特化したサービス設計</li>
+          <li>独自AI機能・ツールの共同開発</li>
+          <li>立ち上げ時のカスタマイズ支援</li>
+          <li>※ 詳細は面談時にご案内します</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANY ============ -->
+<section class="sec" id="company">
+  <div class="wrap">
+    <div class="fu">
+      <div class="sec-tag">Company</div>
+      <h2 class="sec-title">信頼の運営体制。</h2>
+    </div>
+    <div class="company fu d1">
+      <dl class="company-grid">
+        <dt>会社名</dt><dd>ホリエモンAI学校株式会社</dd>
+        <dt>取締役兼共同創業者</dt><dd><b>堀江貴文</b></dd>
+        <dt>事業内容</dt><dd>AI教育事業／ホリエモンAIフランチャイズの運営</dd>
+        <dt>実績</dt><dd>受講企業 400社／受講人数 4,000人／年間売上高 6億円（2025年度）</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA / FORM ============ -->
+<section class="cta-final" id="contact">
+  <div class="wrap">
+    <div class="cta-head fu">
+      <h2>あなたの事業を、<br><span class="gold">毎日拡散される側</span>へ。</h2>
+      <p>まずは資料請求、または面談予約から。担当者より折り返しご連絡いたします。</p>
+    </div>
+
+    <div class="cta-cols">
+      <!-- 資料請求フォーム -->
+      <div class="form-card fu d1">
+        <!--
+          ▼ フォーム送信先を設定してください ▼
+          action="" に送信先URL（Formspree / 自社API / Google Apps Script 等）を指定。
+          現状はJSで受け止め、サンクス表示します（実送信は未接続）。
+        -->
+        <form id="leadForm" action="{{FORM_ENDPOINT}}" method="POST" novalidate>
+          <div class="fc-tag">Document</div>
+          <h3>無料で資料を受け取る</h3>
+          <p class="fc-sub">フランチャイズの詳細・加盟条件をまとめた資料をお送りします。</p>
+
+          <div class="form-row">
+            <div class="field">
+              <label>お名前<span class="req">*</span></label>
+              <input type="text" name="name" placeholder="山田 太郎" required>
+            </div>
+            <div class="field">
+              <label>会社名</label>
+              <input type="text" name="company" placeholder="株式会社〇〇">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>メールアドレス<span class="req">*</span></label>
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label>電話番号</label>
+              <input type="tel" name="tel" placeholder="090-0000-0000">
+            </div>
+          </div>
+          <div class="field">
+            <label>ご質問・ご要望（任意）</label>
+            <textarea name="message" placeholder="検討中の事業領域などをお書きください"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary submit">資料をリクエストする</button>
+          <p class="form-note">送信いただいた情報は、本サービスのご案内のみに使用します。</p>
+        </form>
+
+        <div class="form-ok" id="formOk">
+          <div class="big">✅</div>
+          <h3>送信が完了しました</h3>
+          <p>担当者より、ご登録のメールアドレスへ資料をお送りします。<br>面談をご希望の場合は、右の予約からどうぞ。</p>
+        </div>
+      </div>
+
+      <!-- Spir 面談予約 -->
+      <div class="spir-card fu d2">
+        <div>
+          <div class="sc-tag">Meeting</div>
+          <h3>30分で、<br>すべての疑問に答えます。</h3>
+          <p>資料を待たず、まず話を聞きたい方へ。Spirからご都合の良い日時を選ぶだけで、オンライン面談を予約できます。</p>
+        </div>
+        <div>
+          <!-- ▼ Spirの予約ページURLを href に設定してください ▼ -->
+          <a href="{{SPIR_URL}}" target="_blank" rel="noopener" class="spir-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            面談日時を選ぶ（Spir）
+          </a>
+          <ul class="spir-feat">
+            <li>オンライン・無料</li>
+            <li>最短翌営業日から予約可能</li>
+            <li>その場で加盟条件をご説明</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-in">
+    <a href="#top" class="brand">
+      <span class="mark">H</span>
+      <span>ホリエモンAIフランチャイズ<small>運営：ホリエモンAI学校株式会社</small></span>
+    </a>
+    <div class="foot-meta">
+      © <span id="yr"></span> ホリエモンAI学校株式会社 ／ 取締役兼共同創業者：堀江貴文<br>
+      <a href="#contact">資料請求・面談予約はこちら →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.fu').forEach(el=>io.observe(el));
+  document.querySelectorAll('.hero .fu').forEach(el=>setTimeout(()=>el.classList.add('in'),60));
+
+  const fmt = (n)=> n>=1000 ? n.toLocaleString('en-US') : String(n);
+  function countUp(el){
+    const target = +el.getAttribute('data-count');
+    const unit = el.querySelector('.u') ? el.querySelector('.u').outerHTML : '';
+    const dur = 1400; const start = performance.now();
+    function tick(now){
+      const p = Math.min((now-start)/dur,1);
+      const eased = 1-Math.pow(1-p,3);
+      el.innerHTML = fmt(Math.round(target*eased)) + unit;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const statIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ countUp(e.target); statIO.unobserve(e.target);} });
+  },{threshold:.6});
+  document.querySelectorAll('.stat .big').forEach(el=>statIO.observe(el));
+
+  const form = document.getElementById('leadForm');
+  form.addEventListener('submit', function(ev){
+    const endpoint = form.getAttribute('action');
+    if(!endpoint || endpoint.indexOf('{{') === 0){
+      ev.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      form.style.display='none';
+      document.getElementById('formOk').style.display='block';
+    }
+  });
+</script>
+
+</body>
+</html>
